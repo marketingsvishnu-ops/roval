@@ -1,116 +1,200 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cricket Stadium</title>
+
+<title>Cricket Stadium WhatsApp Contact</title>
 
 <style>
-body {
+* {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background:
-      radial-gradient(ellipse at 50% 20%, #ffffff 0%, #536b80 25%, transparent 55%),
-      linear-gradient(to bottom, #142b48 0%, #263c55 40%, #087a35 41%, #034d20 100%);
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
     min-height: 100vh;
     overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* Stadium Background */
+.stadium {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
     display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 50% 5%,
+        rgba(255,255,255,0.5),
+        transparent 45%),
+        linear-gradient(to bottom,
+        #30485c 0%,
+        #172c40 42%,
+        #08752e 43%,
+        #03451c 100%);
+}
+
+/* Stadium Stands */
+.stadium::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 45%;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 35px,
+        rgba(255,255,255,0.07) 36px,
+        transparent 40px
+    );
+}
+
+/* Cricket Ground */
+.ground {
+    position: absolute;
+    bottom: -35%;
+    left: -25%;
+    width: 150%;
+    height: 65%;
+    border-radius: 50% 50% 0 0;
+    border-top: 5px solid rgba(255,255,255,0.6);
+    background: repeating-linear-gradient(
+        90deg,
+        #08752c 0px,
+        #08752c 80px,
+        #0b8c39 80px,
+        #0b8c39 160px
+    );
+}
+
+/* Center Content */
+.content {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: white;
 }
 
-.stadium {
-    position: absolute;
-    inset: 0;
-    background:
-      repeating-linear-gradient(90deg,
-        transparent 0px, transparent 30px,
-        rgba(255,255,255,0.08) 31px, transparent 34px);
-    opacity: 0.7;
-}
-
-.content {
-    position: relative;
-    z-index: 2;
-    padding: 20px;
-}
-
-h1 {
-    font-size: clamp(30px, 6vw, 60px);
-    text-shadow: 2px 3px 8px black;
-}
-
-.blink {
-    font-size: clamp(20px, 4vw, 32px);
-    font-weight: bold;
+/* Blinking Text */
+.contact-text {
     color: #ffeb3b;
+    font-size: clamp(23px, 5vw, 42px);
+    font-weight: bold;
+    line-height: 1.5;
+    text-shadow: 2px 3px 7px #000;
     animation: blink 1s infinite;
-    text-shadow: 2px 2px 5px black;
+    margin-bottom: 30px;
 }
 
 @keyframes blink {
-    0%, 49% { opacity: 1; }
-    50%, 100% { opacity: 0; }
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.25;
+    }
 }
 
+/* WhatsApp Center Button */
 .whatsapp {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 35px;
     background: #25D366;
     color: white;
-    padding: 15px 22px;
-    border-radius: 50px;
     text-decoration: none;
-    font-size: 18px;
+    font-size: clamp(16px, 3vw, 22px);
     font-weight: bold;
-    box-shadow: 0 4px 15px #0008;
+    border-radius: 50px;
+    border: 2px solid white;
+    box-shadow: 0 0 20px #25D366;
     animation: pulse 1.5s infinite;
+    transition: 0.3s;
+}
+
+.whatsapp:hover {
+    background: #128C7E;
+}
+
+.whatsapp svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+    flex-shrink: 0;
 }
 
 @keyframes pulse {
-    50% { transform: scale(1.08); }
+    50% {
+        box-shadow: 0 0 35px #25D366,
+                    0 0 50px rgba(37,211,102,0.5);
+    }
 }
 
-.field {
-    position: absolute;
-    bottom: -35%;
-    left: -20%;
-    width: 140%;
-    height: 65%;
-    background: repeating-linear-gradient(
-      90deg, #087a35, #087a35 70px,
-      #0b8c3e 70px, #0b8c3e 140px
-    );
-    border-radius: 50% 50% 0 0;
-    border-top: 5px solid white;
+/* Mobile */
+@media(max-width: 600px) {
+    .contact-text {
+        font-size: 25px;
+        margin-bottom: 25px;
+    }
+
+    .whatsapp {
+        padding: 15px 24px;
+        font-size: 17px;
+    }
 }
 
+@media(prefers-reduced-motion: reduce) {
+    .contact-text,
+    .whatsapp {
+        animation: none;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<div class="stadium"></div>
-<div class="field"></div>
+<div class="stadium">
 
-<div class="content">
-    <h1>🏏 CRICKET STADIUM 🏆</h1>
+    <div class="ground"></div>
 
-    <p class="blink">
-        FOR MORE DETAILS<br>
-        CONTACT ON WHATSAPP
-    </p>
+    <div class="content">
+
+        <div class="contact-text">
+            FOR MORE DETAILS<br>
+            CONTACT ON WHATSAPP
+        </div>
+
+        <a class="whatsapp"
+           href="https://wa.me/971501234567"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <svg viewBox="0 0 32 32">
+                <path d="M16 .5A15.5 15.5 0 0 0 2.7 23.9L.5 31.5l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.3c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.8 1.3 1.3-4.7-.3-.5A12.8 12.8 0 1 1 16 28.8zm7-9.6c-.4-.2-2.2-1.1-2.5-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.2-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2-1.2-2.7-.3-.7-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.8c.2.3 2.6 4 6.2 5.6 3.6 1.5 3.6 1 4.2.9.6-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+            </svg>
+
+            CONNECT ON WHATSAPP
+
+        </a>
+
+    </div>
+
 </div>
-
-<a class="whatsapp"
-   href="https://wa.me/971501234567"
-   target="_blank">
-   🟢 WhatsApp Us
-</a>
 
 </body>
 </html>
